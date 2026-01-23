@@ -1,9 +1,9 @@
-/* main.css - Production CSS with clear architecture */
+/* main.css - Production CSS Architecture */
 /* Order: Base → Layout → Components → Utilities */
 
-/* 1. BASE: Foundations and design tokens */
+/* 1. BASE: Design Tokens & Reset */
 :root {
-    /* Color system */
+    /* Color System */
     --color-bg: #ffffff;
     --color-text: #1a1a1a;
     --color-text-secondary: #4a4a4a;
@@ -15,7 +15,7 @@
     --color-warning: #ffc107;
     --color-error: #dc3545;
     
-    /* Typography */
+    /* Typography (Modular Scale) */
     --font-base: 1rem;
     --font-scale: 1.25;
     --font-sm: calc(var(--font-base) / var(--font-scale));
@@ -41,7 +41,7 @@
     --transition: 150ms ease-in-out;
 }
 
-/* Dark theme */
+/* Dark Theme */
 @media (prefers-color-scheme: dark) {
     :root {
         --color-bg: #121212;
@@ -52,7 +52,7 @@
     }
 }
 
-/* Reset and base styles */
+/* Base Reset */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -91,6 +91,7 @@ p, ul, ol {
 a {
     color: var(--color-primary);
     text-decoration: none;
+    transition: color var(--transition);
 }
 
 a:hover {
@@ -109,7 +110,12 @@ pre {
     overflow-x: auto;
 }
 
-/* 2. LAYOUT: Macro layout patterns */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* 2. LAYOUT: Macro Structure */
 .container {
     width: min(100% - 2rem, var(--container-max));
     margin-inline: auto;
@@ -141,7 +147,7 @@ pre {
     }
 }
 
-/* 3. COMPONENTS: Reusable UI patterns */
+/* 3. COMPONENTS: Reusable Patterns */
 .card {
     background: var(--color-bg);
     border: 1px solid var(--color-border);
@@ -190,7 +196,7 @@ pre {
     color: var(--color-text-secondary);
 }
 
-/* 4. UTILITIES: Single-purpose helpers */
+/* 4. UTILITIES: Single-Purpose Helpers */
 .text-center { text-align: center; }
 .text-right { text-align: right; }
 

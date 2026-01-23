@@ -1,0 +1,18 @@
+{
+  "name": "remmy-portfolio",
+  "version": "1.0.0",
+  "description": "Professional portfolio built from first principles",
+  "main": "index.html",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "start": "node dev-server.js",
+    "test": "echo 'No tests specified'",
+    "build": "node build.js"
+  },
+  "keywords": ["portfolio", "computer-science", "engineering"],
+  "author": "Malasha Remmy",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
