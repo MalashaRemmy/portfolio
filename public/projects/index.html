@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | [Your Name]</title>
+    <link rel="stylesheet" href="../src/css/main.css">
+    <style>
+        .project-meta {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+        }
+        
+        .constraint-list, .tradeoff-table {
+            margin: 1.5rem 0;
+        }
+        
+        .constraint-list li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .constraint-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--color-primary);
+        }
+        
+        .tradeoff-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .tradeoff-table th,
+        .tradeoff-table td {
+            padding: 0.75rem;
+            border: 1px solid var(--color-border);
+            text-align: left;
+        }
+        
+        .tradeoff-table th {
+            background: var(--color-surface);
+            font-weight: 600;
+        }
+        
+        .failure-card {
+            background: rgba(220, 53, 69, 0.1);
+            border-left: 4px solid var(--color-error);
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .result-card {
+            background: rgba(40, 167, 69, 0.1);
+            border-left: 4px solid var(--color-success);
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <nav class="nav">
+                <a href="/" class="nav-logo">[Your Name]</a>
+                <ul class="nav-list">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/projects/" aria-current="page">Projects</a></li>
+                    <li><a href="/thinking/">Thinking</a></li>
+                    <li><a href="/colophon.html">Colophon</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <main class="container" style="padding: 2rem 0;">
+        <article>
+            <header style="margin-bottom: 3rem;">
+                <h1>Custom Memory Allocator in C</h1>
+                <div class="project-meta">
+                    <span>Date: February 2024</span>
+                    <span>Context: Systems Programming</span>
+                    <span>Status: Completed</span>
+                </div>
+                <div class="cluster">
+                    <span class="tag">C</span>
+                    <span class="tag">Systems Programming</span>
+                    <span class="tag">Memory Management</span>
+                </div>
+            </header>
+            
+            <section class="stack-lg">
+                <section>
+                    <h2>What Problem Was Being Solved?</h2>
+                    <p>Modern applications rely on dynamic memory allocation, but few developers understand the trade-offs involved. This project implemented a custom memory allocator from scratch to understand:</p>
+                    <ul>
+                        <li>How malloc/free actually work at the system level</li>
+                        <li>The performance implications of different allocation strategies</li>
+                        <li>How fragmentation occurs and can be mitigated</li>
+                        <li>The memory overhead of allocation metadata</li>
+                    </ul>
+                </section>
+                
+                <section>
+                    <h2>Constraints & Boundaries</h2>
+                    <ul class="constraint-list">
+                        <li><strong>No standard library allocation:</strong> Could not use malloc, calloc, free, or realloc</li>
+                        <li><strong>64KB memory limit:</strong> All allocations came from a single 64KB block</li>
+                        <li><strong>8-byte alignment:</strong> All allocations aligned to 8-byte boundaries</li>
+                        <li><strong>No threading:</strong> Single-threaded implementation only</li>
+                        <li><strong>Learning focus:</strong> Clear, documented code over optimization</li>
+                    </ul>
+                </section>
+                
+                <section>
+                    <h2>Design Decisions & Trade-offs</h2>
+                    <table class="tradeoff-table">
+                        <thead>
+                            <tr>
+                                <th>Decision Point</th>
+                                <th>Option A</th>
+                                <th>Option B</th>
+                                <th>Choice & Rationale</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Allocation Strategy</td>
+                                <td>Segregated Free Lists</td>
+                                <td>Buddy System</td>
+                                <td>Chose segregated lists: better for varied allocation sizes (common in applications)</td>
+                            </tr>
+                            <tr>
+                                <td>Fragmentation Handling</td>
+                                <td>Immediate Coalescing</td>
+                                <td>Deferred Coalescing</td>
+                                <td>Chose deferred: simpler implementation, acceptable for demo workload</td>
+                            </tr>
+                            <tr>
+                                <td>Metadata Storage</td>
+                                <td>Header before each block</td>
+                                <td>Separate metadata array</td>
+                                <td>Chose header: simpler pointer arithmetic, cache-friendly</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+                
+                <section>
+                    <h2>What Didn't Work</h2>
+                    <div class="failure-card">
+                        <h3>Attempt: Bitmap Allocation Tracking</h3>
+                        <p><strong>Hypothesis:</strong> Using a bitmap (1 bit per allocation unit) would be memory-efficient and fast for lookups.</p>
+                        <p><strong>What happened:</strong> The bitmap required scanning for contiguous free space, which was O(n) for each allocation. For 64KB with 8-byte units, that's 8192 bits to scan.</p>
+                        <p><strong>Learning:</strong> Bitmaps work well for fixed-size allocations (like page tables) but poorly for variable-sized allocations.</p>
+                    </div>
+                </section>
+                
+                <section>
+                    <h2>Results & Metrics</h2>
+                    <div class="result-card">
+                        <h3>Performance Under Test Workload</h3>
+                        <ul>
+                            <li><strong>Memory utilization:</strong> 88% (vs 76% for naive implementation)</li>
+                            <li><strong>Fragmentation:</strong> 7.2% after 10,000 allocations</li>
+                            <li><strong>95th percentile allocation time:</strong> 42 microseconds</li>
+                            <li><strong>Code complexity:</strong> 420 lines of C, 120 lines of tests</li>
+                        </ul>
+                    </div>
+                </section>
+                
+                <section>
+                    <h2>Source Code & Documentation</h2>
+                    <p>The complete implementation, including test harness and detailed comments, is available on GitHub:</p>
+                    <p><a href="https://github.com/yourusername/memory-allocator" class="button">View on GitHub</a></p>
+                    <p><strong>Key files:</strong></p>
+                    <ul>
+                        <li><code>allocator.c</code> - Core allocation logic</li>
+                        <li><code>allocator.h</code> - Public interface</li>
+                        <li><code>test_allocator.c</code> - Test suite</li>
+                        <li><code>ANALYSIS.md</code> - Performance analysis</li>
+                    </ul>
+                </section>
+            </section>
+        </article>
+    </main>
+    
+    <footer class="site-footer">
+        <div class="container">
+            <p>Project case study format designed to demonstrate engineering thinking.</p>
+        </div>
+    </footer>
+    
+    <script src="../src/js/main.js"></script>
+</body>
+</html>

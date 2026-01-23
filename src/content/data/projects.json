@@ -1,0 +1,53 @@
+{
+  "projects": [
+    {
+      "id": "memory-allocator",
+      "title": "Custom Memory Allocator in C",
+      "date": "2024-02-15",
+      "status": "completed",
+      "context": "Systems Programming Course",
+      "problem": "Understanding how dynamic memory allocation works at the system level and the trade-offs between different allocation strategies.",
+      "constraints": [
+        "No use of malloc/free (build our own)",
+        "Must handle fragmentation",
+        "64KB memory block limit",
+        "Alignment to 8-byte boundaries"
+      ],
+      "approach": [
+        "Started with simplest possible allocator (bump pointer)",
+        "Identified fragmentation issues through stress testing",
+        "Implemented segregated free lists for different size classes",
+        "Added coalescing of adjacent free blocks"
+      ],
+      "tradeoffs": [
+        {
+          "decision": "Segregated free lists vs. single free list",
+          "pros": "Faster allocation for common sizes, reduced fragmentation",
+          "cons": "More memory overhead, complex implementation",
+          "chosen": "Segregated lists (better performance for expected workload)"
+        },
+        {
+          "decision": "Immediate vs. deferred coalescing",
+          "pros": "Deferred reduces fragmentation checks per free()",
+          "cons": "Immediate prevents fragmentation immediately",
+          "chosen": "Deferred (simpler, adequate for demo)"
+        }
+      ],
+      "failures": [
+        {
+          "attempt": "Using a bitmap for allocation tracking",
+          "reason": "Too much overhead for small allocations",
+          "learning": "Bitmaps work best for fixed-size allocations"
+        }
+      ],
+      "results": [
+        "Allocator uses 12% less memory than naive implementation",
+        "95th percentile allocation time: 42 microseconds",
+        "Fragmentation under 8% after 10,000 alloc/free cycles"
+      ],
+      "technologies": ["C", "Make", "Valgrind"],
+      "source": "https://github.com/yourusername/memory-allocator",
+      "writeup": "/projects/memory-allocator"
+    }
+  ]
+}
