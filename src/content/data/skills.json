@@ -1,0 +1,76 @@
+{
+  "skills": [
+    {
+      "category": "Programming Languages",
+      "items": [
+        {
+          "name": "C",
+          "level": "intermediate",
+          "experience": "2 years",
+          "description": "Built custom memory allocator, multi-threaded servers, and performance-critical algorithms. Comfortable with pointers, memory management, and low-level optimization.",
+          "projects": ["Memory Allocator", "Multi-threaded Server"]
+        },
+        {
+          "name": "Python",
+          "level": "intermediate", 
+          "experience": "3 years",
+          "description": "Data analysis, scripting, and web scraping. Used NumPy for numerical computations and Flask for simple web applications.",
+          "projects": ["Data Analysis Scripts", "Web Scraper"]
+        },
+        {
+          "name": "JavaScript",
+          "level": "intermediate",
+          "experience": "2 years", 
+          "description": "Vanilla JavaScript for DOM manipulation, event handling, and building interactive UIs without frameworks.",
+          "projects": ["This Portfolio", "Interactive Tools"]
+        }
+      ]
+    },
+    {
+      "category": "Systems & Concepts",
+      "items": [
+        {
+          "name": "Operating Systems",
+          "level": "beginner-intermediate",
+          "description": "Understanding of process management, memory allocation, file systems, and system calls through hands-on projects."
+        },
+        {
+          "name": "Computer Networks",
+          "level": "beginner-intermediate", 
+          "description": "Implemented TCP/UDP protocols, analyzed packet-level behavior, and built network analysis tools."
+        },
+        {
+          "name": "Data Structures & Algorithms",
+          "level": "intermediate",
+          "description": "Implemented and analyzed sorting algorithms, trees, graphs, and dynamic programming solutions with Big O analysis."
+        }
+      ]
+    },
+    {
+      "category": "Tools & Practices",
+      "items": [
+        {
+          "name": "Git & GitHub",
+          "level": "intermediate",
+          "description": "Version control, branching strategies, and collaborative development workflows."
+        },
+        {
+          "name": "Linux/Unix",
+          "level": "intermediate",
+          "description": "Command line proficiency, shell scripting, and system administration basics."
+        },
+        {
+          "name": "Debugging & Testing",
+          "level": "intermediate",
+          "description": "Systematic debugging with gdb, Valgrind, and custom instrumentation. Test-driven development practices."
+        }
+      ]
+    }
+  ],
+  "learning_approach": {
+    "methodology": "First principles, deliberate practice",
+    "documentation": "Transparent notes on successes and failures",
+    "projects": "Small, focused projects with clear constraints",
+    "growth": "Measured improvement through specific challenges"
+  }
+}
