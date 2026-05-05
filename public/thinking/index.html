@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thinking | Malasha Remmy </title>
+
+    <meta name="description" content="Computer Science student from Zambia building durable understanding through first principles, deliberate practice, and transparent documentation.">
+    
+    <!-- Open Graph Meta -->
+    <meta property="og:title" content="Malasha Remmy | Engineering Portfolio">
+    <meta property="og:description" content="Demonstrating problem-solving depth through foundational understanding, not surface-level tool usage.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    
+    <!-- Favicon (SVG to avoid extra request) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+    
+    <!-- Theme color -->
+    <meta name="theme-color" content="#ffffff">
+    
+    <!-- Critical CSS (inlined for performance) -->
+    <style>
+        /* Critical above-the-fold styles */
+        :root {
+            --color-bg: #ffffff;
+            --color-text: #1a1a1a;
+            --color-primary: #0066cc;
+            --color-border: #e0e0e0;
+            --color-surface: #f8f9fa;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { font-size: 100%; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6; 
+            color: var(--color-text);
+            background: var(--color-bg);
+            min-height: 100vh;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+        }
+        
+        .container { 
+            width: min(100% - 2rem, 70rem);
+            margin-inline: auto;
+        }
+        
+        .site-header { 
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+        
+        .nav { display: flex; justify-content: space-between; align-items: center; }
+        .nav-list { display: flex; gap: 2rem; list-style: none; }
+        .nav a { 
+            color: inherit; 
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .nav a:hover { color: var(--color-primary); }
+        
+        .hero { padding: 4rem 0; }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 1rem; line-height: 1.2; }
+        .hero-subtitle { font-size: 1.25rem; color: #666; margin-bottom: 2rem; }
+        
+        .card { 
+            border: 1px solid var(--color-border); 
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+        
+        .site-footer { 
+            padding: 2rem 0; 
+            border-top: 1px solid var(--color-border);
+            color: #666;
+            font-size: 0.875rem;
+        }
+    </style>
+
+    <link rel="stylesheet" href="../../src/css/main.css">
+
+</head>
+<body>
+    <header class="site-header" role="banner">
+        <div class="container">
+            <nav class="nav" aria-label="Main navigation">
+                <a href="../../index.html" class="nav-logo">Malasha Remmy</a>
+                <ul class="nav-list">
+                    <li><a href="../../index.html" aria-current="page">Home</a></li>
+                    <li><a href="../projects/index.html">Projects</a></li>
+                    <li><a href="index.html">Thinking</a></li>
+                    <li><a href="../colophon.html">Colophon</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <main class="container thinking-container" style="padding: 40px 0;">
+        <h1>Technical Reflections</h1>
+        <p style="margin-bottom: 40px;">Deep dives into systems, algorithms, and engineering decisions.</p>
+        
+        <article class="article-card">
+            <h2>TCP vs UDP: When Reliability Actually Matters</h2>
+            <div class="article-meta">
+                <span>January 15, 2024</span>
+                <span>•</span>
+                <span>8 minute read</span>
+                <span>•</span>
+                <span>Networking</span>
+            </div>
+            <p>Most tutorials teach TCP as "reliable" and UDP as "unreliable." But that oversimplification misses the real engineering trade-offs. After implementing both protocols from scratch, I learned that UDP's "unreliability" is often a feature, not a bug—especially for real-time applications.</p>
+            
+            <h3>Key Insights:</h3>
+            <ul>
+                <li>TCP's overhead (handshake, acknowledgments) adds 40-60ms latency</li>
+                <li>UDP's packet loss can be acceptable in video streaming (dropped frames vs stuttering)</li>
+                <li>The real choice isn't "reliable vs unreliable" but "what kind of reliability do you need?"</li>
+            </ul>
+            
+            <div class="article-tags">
+                <span style="background: #e9ecef; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem;">Networking</span>
+                <span style="background: #e9ecef; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem;">Protocols</span>
+                <span style="background: #e9ecef; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem;">Performance</span>
+            </div>
+            
+            <p style="margin-top: 20px;"><a href="#" style="color: #0066cc; text-decoration: none;">Read full article →</a></p>
+        </article>
+        
+        <article class="article-card">
+            <h2>The Cost of Memory Fragmentation</h2>
+            <div class="article-meta">
+                <span>December 3, 2023</span>
+                <span>•</span>
+                <span>6 minute read</span>
+                <span>•</span>
+                <span>Systems Programming</span>
+            </div>
+            <p>Building a custom memory allocator taught me that fragmentation isn't just about "wasted space"—it's about unpredictable performance. A 20% fragmented heap doesn't mean you lose 20% of memory; it means certain allocation patterns become O(n²).</p>
+            
+            <h3>What I Measured:</h3>
+            <ul>
+                <li>Segregated free lists reduced fragmentation from 15% to 7%</li>
+                <li>Coalescing adjacent free blocks added 5% allocation time overhead</li>
+                <li>The "best" allocator depends entirely on the workload pattern</li>
+            </ul>
+            
+            <div class="article-tags">
+                <span style="background: #e9ecef; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem;">C Programming</span>
+                <span style="background: #e9ecef; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem;">Memory</span>
+                <span style="background: #e9ecef; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem;">Performance</span>
+            </div>
+            
+            <p style="margin-top: 20px;"><a href="#" style="color: #0066cc; text-decoration: none;">Read full article →</a></p>
+        </article>
+        
+        <div style="margin-top: 60px; text-align: center;">
+            <a href="../../index.html" style="color: #0066cc; text-decoration: none;">← Back to Home</a>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>© 2026 Malasha Remmy. Thinking in public.</p>
+        </div>
+    </footer>
+    
+    <script src="../../src/js/main.js"></script>
+</body>
+</html>

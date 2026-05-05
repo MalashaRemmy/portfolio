@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colophon | Malasha Remmy </title>
+
+    <meta name="description" content="Computer Science student from Zambia building durable understanding through first principles, deliberate practice, and transparent documentation.">
+    
+    <!-- Open Graph Meta -->
+    <meta property="og:title" content="Malasha Remmy | Engineering Portfolio">
+    <meta property="og:description" content="Demonstrating problem-solving depth through foundational understanding, not surface-level tool usage.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    
+    <!-- Favicon (SVG to avoid extra request) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+    
+    <!-- Theme color -->
+    <meta name="theme-color" content="#ffffff">
+    
+    <!-- Critical CSS (inlined for performance) -->
+    <style>
+        /* Critical above-the-fold styles */
+        :root {
+            --color-bg: #ffffff;
+            --color-text: #1a1a1a;
+            --color-primary: #0066cc;
+            --color-border: #e0e0e0;
+            --color-surface: #f8f9fa;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { font-size: 100%; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6; 
+            color: var(--color-text);
+            background: var(--color-bg);
+            min-height: 100vh;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+        }
+        
+        .container { 
+            width: min(100% - 2rem, 70rem);
+            margin-inline: auto;
+        }
+        
+        .site-header { 
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+        
+        .nav { display: flex; justify-content: space-between; align-items: center; }
+        .nav-list { display: flex; gap: 2rem; list-style: none; }
+        .nav a { 
+            color: inherit; 
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .nav a:hover { color: var(--color-primary); }
+        
+        .hero { padding: 4rem 0; }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 1rem; line-height: 1.2; }
+        .hero-subtitle { font-size: 1.25rem; color: #666; margin-bottom: 2rem; }
+        
+        .card { 
+            border: 1px solid var(--color-border); 
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+        
+        .site-footer { 
+            padding: 2rem 0; 
+            border-top: 1px solid var(--color-border);
+            color: #666;
+            font-size: 0.875rem;
+        }        
+        
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+    </style>
+
+    <link rel="stylesheet" href="../src/css/main.css">
+
+</head>
+<body>
+    <header class="site-header" role="banner">
+        <div class="container">
+            <nav class="nav" aria-label="Main navigation">
+                <a href="../index.html" class="nav-logo">Malasha Remmy</a>
+                <ul class="nav-list">
+                    <li><a href="../index.html" aria-current="page">Home</a></li>
+                    <li><a href="../public/projects/index.html">Projects</a></li>
+                    <li><a href="../public/thinking/index.html">Thinking</a></li>
+                    <li><a href="colophon.html">Colophon</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <main class="container" style="padding: 40px 0; max-width: 800px;">
+        <h1>Colophon</h1>
+        <p>This page documents how this website was built and the decisions behind it.</p>
+        
+        <div class="colophon-section">
+            <h2>Why No Framework?</h2>
+            <p>This site uses plain HTML, CSS, and JavaScript—no frameworks, no libraries, no build tools.</p>
+            
+            <h3>Reasoning:</h3>
+            <ul>
+                <li><strong>Understanding:</strong> Every line of code is written and understood by me</li>
+                <li><strong>Performance:</strong> No unnecessary JavaScript bundles (total JS: 2.3KB)</li>
+                <li><strong>Simplicity:</strong> No hidden complexity or "magic"</li>
+                <li><strong>Learning:</strong> Forces understanding of the web platform fundamentals</li>
+            </ul>
+        </div>
+        
+        <div class="colophon-section">
+            <h2>Technologies Used</h2>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <h3>HTML5</h3>
+                    <p>Semantic markup, no div soup</p>
+                </div>
+                <div class="tech-item">
+                    <h3>CSS3</h3>
+                    <p>Custom properties, Grid, Flexbox</p>
+                </div>
+                <div class="tech-item">
+                    <h3>JavaScript</h3>
+                    <p>Vanilla ES6, no transpilation</p>
+                </div>
+                <div class="tech-item">
+                    <h3>Git</h3>
+                    <p>Version control</p>
+                </div>
+                <div class="tech-item">
+                    <h3>GitHub Pages</h3>
+                    <p>Free hosting</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="colophon-section">
+            <h2>Design Principles</h2>
+            <h3>Performance</h3>
+            <ul>
+                <li>No external dependencies (all assets self-hosted)</li>
+                <li>SVG favicon (no HTTP request)</li>
+                <li>CSS custom properties for theming</li>
+                <li>Lazy loading for images (when added)</li>
+            </ul>
+            
+            <h3>Accessibility</h3>
+            <ul>
+                <li>Semantic HTML structure</li>
+                <li>Proper heading hierarchy</li>
+                <li>Keyboard navigable</li>
+                <li>Color contrast compliant</li>
+            </ul>
+            
+            <h3>Maintainability</h3>
+            <ul>
+                <li>Clear file structure</li>
+                <li>Consistent naming conventions</li>
+                <li>Documented code</li>
+                <li>No abstraction without necessity</li>
+            </ul>
+        </div>
+        
+        <div class="colophon-section">
+            <h2>Development Process</h2>
+            <ol>
+                <li><strong>Planning:</strong> Defined requirements and constraints first</li>
+                <li><strong>Structure:</strong> Created semantic HTML skeleton</li>
+                <li><strong>Styling:</strong> Added CSS with progressive enhancement</li>
+                <li><strong>Interactivity:</strong> Added minimal JavaScript</li>
+                <li><strong>Testing:</strong> Manual testing on multiple devices</li>
+                <li><strong>Deployment:</strong> Pushed to GitHub Pages</li>
+            </ol>
+        </div>
+        
+        <div class="colophon-section">
+            <h2>Source Code</h2>
+            <p>The complete source code is available on GitHub:</p>
+            <p><a href="https://github.com/MalashaRemmy/portfolio" style="color: #0066cc;">github.com/MalashaRemmy/portfolio</a></p>
+            <p>You're welcome to explore, learn from, or even copy parts of it (with attribution).</p>
+        </div>
+        
+        <div style="margin-top: 40px; text-align: center;">
+            <a href="../index.html" style="color: #0066cc; text-decoration: none;">← Back to Home</a>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>© 2026 Malasha Remmy. Built with understanding.</p>
+        </div>
+    </footer>
+    
+    <script src="../src/js/main.js"></script>
+</body>
+</html>
